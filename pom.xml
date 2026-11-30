@@ -60,15 +60,17 @@
       <version>4.10.1</version>
     </dependency>
   </dependencies>
+  
 
   <distributionManagement>
     <repository>
       <id>maven-releases</id>
-      <url>http://35.175.176.69:8081/repository/maven-releases/</url>
+      <url>http://100.24.25.178:8081/repository/maven-releases/</url>
+      
     </repository>
     <snapshotRepository>
       <id>maven-snapshots</id>
-      <url>http://35.175.176.69:8081/repository/maven-snapshots/</url>
+      <url>http://100.24.25.178:8081/repository/maven-snapshots/</url>
     </snapshotRepository>
   </distributionManagement>
 
