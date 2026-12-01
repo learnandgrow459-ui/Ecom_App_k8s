@@ -6,7 +6,7 @@ pipeline{
     }
     environment {
         SCANNER_HOME = tool 'sonar-scanner'
-        DOCKER_IMAGE = "nidhi2425/k8s_ecom:v1"
+        DOCKER_IMAGE = "nidhi2425/k8s_ecom:latest"
     }
     stages {
         stage('Git Checkout') {
@@ -59,21 +59,21 @@ pipeline{
         stage ('Build Docker Image') {
             steps {
                 withDockerRegistry (credentialsId: 'dockercred', url: '') {
-                sh 'docker build -t ${DOCKER_IMAGE}:${BUILD_NUMBER} .'
+                sh 'docker build -t ${DOCKER_IMAGE} .'
                 }
             }
         }
 
         stage ('Scan Docker Image') {
             steps {
-                sh 'trivy image --format table -o trivy-image-report.html ${DOCKER_IMAGE}:${BUILD_NUMBER}'
+                sh 'trivy image --format table -o trivy-image-report.html ${DOCKER_IMAGE}'
                 archiveArtifacts artifacts: 'trivy-image-report.html, trivy-fs-report.html', fingerprint: true
             }
         }
         stage ('Push Docker Image') {
             steps {
                 withDockerRegistry (credentialsId: 'dockercred', url: '') {
-                    sh 'docker push ${DOCKER_IMAGE}:${BUILD_NUMBER}'
+                    sh 'docker push ${DOCKER_IMAGE}'
                 }
             }
         }
@@ -81,8 +81,19 @@ pipeline{
             steps {
                 script {
                     sh 'docker stop ecommerce-container || true && docker rm ecommerce-container || true'
-                    sh 'docker run -d --name ecommerce-container -p 8083:8080 ${DOCKER_IMAGE}:${BUILD_NUMBER}'
+                    sh 'docker run -d --name ecommerce-container -p 8083:8080 ${DOCKER_IMAGE}'
                 }
+            }
+        }
+        stage ('Deploy to k8s') {
+            steps{
+                sh "kubectl apply -f deployment-service.yaml -n webapps"
+            }
+        }
+        stage ('Verify Deployment') {
+            steps{
+                sh "kubectl get pods -n webapps"
+                sh "kubectl get svc -n webapps"
             }
         }
 
