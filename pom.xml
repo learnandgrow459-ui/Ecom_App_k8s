@@ -65,12 +65,12 @@
   <distributionManagement>
     <repository>
       <id>maven-releases</id>
-      <url>http://100.24.25.178:8081/repository/maven-releases/</url>
+      <url>http://107.20.120.129:8081/repository/maven-releases/</url>
       
     </repository>
     <snapshotRepository>
       <id>maven-snapshots</id>
-      <url>http://100.24.25.178:8081/repository/maven-snapshots/</url>
+      <url>http://107.20.120.129:8081/repository/maven-snapshots/</url>
     </snapshotRepository>
   </distributionManagement>
 
