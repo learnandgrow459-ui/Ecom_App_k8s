@@ -87,13 +87,21 @@ pipeline{
         }
         stage ('Deploy to k8s') {
             steps{
-                sh "kubectl apply -f deployment-service.yaml -n webapps"
+                withKubeCredentials(kubectlCredentials: [[caCertificate: '', clusterName: 'ecom-k8s-app', contextName: '', 
+                      credentialsId: 'k8s-token', namespace: 'webapps', serverUrl: 'https://6CBD3E0F81D90A2DC18D8820D3CC8A16.gr7.us-east-1.eks.amazonaws.com']]) 
+                      {
+                      sh "kubectl apply -f deployment-service.yaml -n webapps"
+                      }
             }
         }
         stage ('Verify Deployment') {
             steps{
+                 withKubeCredentials(kubectlCredentials: [[caCertificate: '', clusterName: 'ecom-k8s-app', contextName: '', 
+                 credentialsId: 'k8s-token', namespace: 'webapps', serverUrl: 'https://6CBD3E0F81D90A2DC18D8820D3CC8A16.gr7.us-east-1.eks.amazonaws.com']]) 
+                 {
                 sh "kubectl get pods -n webapps"
                 sh "kubectl get svc -n webapps"
+                }
             }
         }
 
